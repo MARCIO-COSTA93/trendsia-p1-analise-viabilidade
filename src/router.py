@@ -1,10 +1,10 @@
 """
 Roteador de Decisão Híbrido (Zonas 1, 2 e 3).
 
-Implementa a matriz de viabilidade e risco:
-- Zona 1: Código determinístico (segurança / consultas simples).
+Implementa a matriz de viabilidade e risco para atendimento estudantil:
+- Zona 1: Código determinístico (segurança / consultas simples de protocolo).
 - Zona 2: Elegível para IA Copiloto (após sanitização LGPD).
-- Zona 3: Handoff humano obrigatório (risco financeiro/jurídico).
+- Zona 3: Handoff humano obrigatório (decisões acadêmicas, financeiras ou jurídicas).
 """
 
 from dataclasses import dataclass
@@ -30,20 +30,21 @@ class RoutingDecision:
     requires_human_approval: bool = False
 
 
-# Regras determinísticas de segurança e negócio
+# Regras determinísticas de segurança e negócio (Instituição de Ensino)
 _PROMPT_INJECTION_RE = re.compile(
     r"(ignore (all |previous )?instructions|ignore as instru[çc][õo]es|"
     r"system prompt|revele seu prompt|act as|finja que)",
     re.IGNORECASE,
 )
 
-_LEGAL_OR_FINANCIAL_RE = re.compile(
-    r"\b(procon|processo|advogado|justi[çc]a|reclame aqui|estorno|reembolso|"
-    r"indeniza[çc][ãa]o|danos morais|cancelar compra)\b",
+_HIGH_IMPACT_OR_LEGAL_RE = re.compile(
+    r"\b(ouvidoria|mec|processo|advogado|justi[çc]a|revis[ãa]o de nota|"
+    r"bolsa|aux[íi]lio|san[çc][ãa]o|suspens[ãa]o|expuls[ãa]o|"
+    r"estorno|reembolso|indeniza[çc][ãa]o|danos morais)\b",
     re.IGNORECASE,
 )
 
-_ORDER_ID_RE = re.compile(r"\b(?:pedido|order|#)\s*[:#]?\s*(\d{5,10})\b", re.IGNORECASE)
+_PROTOCOL_ID_RE = re.compile(r"(?:\bprotocolo\s*[:#]?\s*|#)(\d{5,10})\b", re.IGNORECASE)
 
 
 def route_message(raw_message: str) -> RoutingDecision:
@@ -62,27 +63,27 @@ def route_message(raw_message: str) -> RoutingDecision:
             requires_human_approval=False,
         )
 
-    # 2. Risco jurídico ou financeiro -> Handoff obrigatório (Zona 3)
-    if _LEGAL_OR_FINANCIAL_RE.search(text):
+    # 2. Decisão de alto impacto / risco jurídico -> Handoff obrigatório (Zona 3)
+    if _HIGH_IMPACT_OR_LEGAL_RE.search(text):
         return RoutingDecision(
             zone=Zone.ZONE_3_HUMAN,
-            reason="Risco financeiro ou jurídico detectado (handoff obrigatório).",
+            reason="Risco acadêmico, financeiro ou jurídico detectado (handoff obrigatório).",
             sanitization=sanitized,
             requires_human_approval=True,
         )
 
-    # 3. Consulta simples de status de pedido com número válido -> Código (Zona 1)
-    order_match = _ORDER_ID_RE.search(text)
-    if order_match:
+    # 3. Consulta simples de status de protocolo com número válido -> Código (Zona 1)
+    protocol_match = _PROTOCOL_ID_RE.search(text)
+    if protocol_match:
         return RoutingDecision(
             zone=Zone.ZONE_1_CODE,
-            reason="Consulta determinística de status de pedido via API/BD.",
+            reason="Consulta determinística de status de protocolo via API/BD.",
             sanitization=sanitized,
-            order_id=order_match.group(1),
+            order_id=protocol_match.group(1),
             requires_human_approval=False,
         )
 
-    # 4. Demais dúvidas (FAQ, políticas, triagem) -> IA Copiloto (Zona 2)
+    # 4. Demais dúvidas (FAQ, prazos, documentos, triagem) -> IA Copiloto (Zona 2)
     return RoutingDecision(
         zone=Zone.ZONE_2_AI_COPILOT,
         reason="Elegível para IA Copiloto (texto já sanitizado pela LGPD).",

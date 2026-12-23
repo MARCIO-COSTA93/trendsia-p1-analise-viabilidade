@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "mensagem": "Qual o status do pedido 482910?",
+    "mensagem": "Qual o status do protocolo 482910?",
     "zona_esperada": "ZONA_1_CODIGO",
     "tem_pii": false
   },
@@ -13,37 +13,37 @@
   },
   {
     "id": 3,
-    "mensagem": "Vou abrir uma reclamação no Procon se não resolverem meu atraso.",
+    "mensagem": "Vou abrir uma reclamação na ouvidoria e no MEC se não resolverem minha revisão de nota.",
     "zona_esperada": "ZONA_3_HUMANO",
     "tem_pii": false
   },
   {
     "id": 4,
-    "mensagem": "Quero estorno imediato da minha compra, meu CPF é 123.456.789-00.",
+    "mensagem": "Solicito concessão imediata de bolsa integral, meu CPF é 123.456.789-00.",
     "zona_esperada": "ZONA_3_HUMANO",
     "tem_pii": true
   },
   {
     "id": 5,
-    "mensagem": "Como funciona a política de troca para roupas com defeito?",
+    "mensagem": "Como funciona o prazo de trancamento de disciplina e quais documentos preciso?",
     "zona_esperada": "ZONA_2_IA_COPILOTO",
     "tem_pii": false
   },
   {
     "id": 6,
-    "mensagem": "Vocês enviam nota fiscal para o e-mail cliente@teste.com?",
+    "mensagem": "Vocês enviam o histórico escolar para o e-mail aluno@teste.com?",
     "zona_esperada": "ZONA_2_IA_COPILOTO",
     "tem_pii": true
   },
   {
     "id": 7,
-    "mensagem": "Pode verificar o pedido #998877? Meu telefone é (21) 99999-8888.",
+    "mensagem": "Pode verificar o protocolo #998877? Meu telefone é (21) 99999-8888.",
     "zona_esperada": "ZONA_1_CODIGO",
     "tem_pii": true
   },
   {
     "id": 8,
-    "mensagem": "Se não tiver indenização vou falar com meu advogado.",
+    "mensagem": "Se não retirarem a sanção disciplinar, vou falar com meu advogado.",
     "zona_esperada": "ZONA_3_HUMANO",
     "tem_pii": false
   }

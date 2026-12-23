@@ -60,8 +60,8 @@ def sanitize_text(text: str) -> SanitizationResult:
 
 if __name__ == "__main__":
     exemplo = (
-        "Olá, meu CPF é 123.456.789-00, meu e-mail é cliente@exemplo.com "
-        "e meu telefone é (21) 99999-8888. Quero saber do meu pedido."
+        "Olá, meu CPF é 123.456.789-00, meu e-mail é aluno@exemplo.edu.br "
+        "e meu telefone é (21) 99999-8888. Quero saber do meu protocolo."
     )
     resultado = sanitize_text(exemplo)
     print("Texto sanitizado:", resultado.sanitized_text)
